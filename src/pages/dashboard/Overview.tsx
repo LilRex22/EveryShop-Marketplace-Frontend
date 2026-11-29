@@ -1,4 +1,5 @@
 import { BriefcaseBusiness, MapPin, BadgePlus, ShieldCheck, Store, ChartNoAxesCombined, MousePointerClick, MessageSquareQuote, ZapIcon, Package, CircleCheck, ArrowRight} from "lucide-react"
+import { NavLink } from "react-router-dom"
 
 export function Overview()  {
     return (
@@ -14,7 +15,7 @@ export function Overview()  {
                     <p className="flex items-center italic bg-gray-200 py-1 px-3 rounded-full w-fit mt-2 text-gray-600"><CircleCheck size={20} className="inline-block me-1"/> Not Verified</p>
                 </div>
                 <div className="shrink-0 w-full sm:w-auto">
-                    <a href="" className="flex items-center justify-center w-full sm:w-auto rounded-lg py-3 sm:py-4 px-3 bg-[#D95D28] text-white shadow-md hover:bg-[#a73a01] transition-all duration-100"><BadgePlus className="inline-block me-1"/>+ Add New Product</a> 
+                    <NavLink to="products/create" className="flex items-center justify-center w-full sm:w-auto rounded-lg py-3 sm:py-4 px-3 bg-[#D95D28] text-white shadow-md hover:bg-[#a73a01] transition-all duration-100"><BadgePlus className="inline-block me-1"/>+ Add New Product</NavLink> 
                 </div>
             </div>
             <div className="grid grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 mt-4 sm:mt-5">

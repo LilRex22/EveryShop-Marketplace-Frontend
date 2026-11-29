@@ -1,15 +1,78 @@
+import { FileText } from "lucide-react";
+import { useState } from "react";
+
 export function CreateProduct() {
+    const [productName, setProductName] = useState('')
+    const [category, setCategory] = useState('')
+    const [Pstatus, setPstatus] = useState('')
+
     return (
         <main className="min-h-full text-black bg-[#eae7eb] font-jakarta overflow-x-hidden p-2 sm:p-5 flex justify-center">
             <form onSubmit={(e) => { e.preventDefault(); }} className="bg-white rounded-lg p-4 sm:p-5 shadow-md w-full max-w-250 min-w-0">
-                <div className="">
-                    <p className="px-2 py-1 rounded-full font-bold bg-[#92f5a4] w-fit flex items-center text-xs sm:text-base">
+                <div className="flex flex-col gap-3 border-b border-gray-300 pb-5">
+                    <p className="px-2 py-1 rounded-full font-bold bg-[#92f5a4] w-fit flex items-center text-sm">
                         Zero Commission
                     </p>
                     <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight">Create A New Product</h1>
                     <p className="text-gray-500 text-sm sm:text-base">Publish a high-visibility listing to Onitsha buyers. Inquiries route directly to
                         your Whatsapp or workshop hotline with zero platform transaction fee.
                     </p>
+                </div>
+
+                <div className="mt-10">
+                    <h2 className="text-xl sm:text-2xl font-bold flex items-center mb-6 sm:mb-8">
+                        <span className="px-2 me-2 rounded-lg text-lg sm:text-xl bg-[#ffdad6] py-1"><FileText size={20}/></span>    
+                        Basic Information
+                    </h2>
+
+                    <div className="flex flex-col gap-10">
+                        {/* product name */}
+                        <div className="">
+                            <label htmlFor="name" className="font-extrabold text-lg">Product Name <span className="text-[#D95D28]">*</span></label>
+                            <input 
+                                type="text"
+                                id="name"
+                                className="w-full min-w-0 p-3 rounded-lg outline-none bg-[#f6f2f7] mt-1"
+                                placeholder="E.g. 20000MAH Power bank."
+                                value={productName}
+                                onChange={e => setProductName(e.target.value)}
+                            />
+                            <p className="text-xs sm:text-sm text-gray-500">*Use a clear name that let's the buyer know what the product is.*</p>
+                        </div>
+
+                        
+                        <div className="flex gap-3">
+                            <div className="w-1/2">
+                                <label htmlFor="category" className="font-extrabold text-lg">Product Category <span className="text-[#D95D28]">*</span></label>
+                                <select 
+                                    id="category"
+                                    className="w-full min-w-0 p-3 rounded-lg outline-none bg-[#f6f2f7] mt-1"
+                                    value={category}
+                                    onChange={e => setCategory(e.target.value)}
+                                >
+                                    <option value="" className="">Category</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Fashion">Fashion</option>
+                                    <option value="Food">Food</option>
+                                </select>
+                                <p className="text-xs sm:text-sm text-gray-500">*Category where customers browse for the products*</p>
+                            </div>
+
+                            <div className="w-1/2">
+                                <label htmlFor="category" className="font-extrabold text-lg">Product Status <span className="text-[#D95D28]">*</span></label>
+                                <select 
+                                    id="category"
+                                    className="w-full min-w-0 p-3 rounded-lg outline-none bg-[#f6f2f7] mt-1"
+                                    value={Pstatus}
+                                    onChange={e => setPstatus(e.target.value)}
+                                >
+                                    <option value="in-stock">In Stock</option>
+                                    <option value="out-of-stock">Out of Stock</option>
+                                </select>
+                                <p className="text-xs sm:text-sm text-gray-500">*Select whether the product is in stock or out of stock.*</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </form>
         </main>
