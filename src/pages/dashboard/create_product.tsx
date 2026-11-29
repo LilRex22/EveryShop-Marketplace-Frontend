@@ -5,6 +5,7 @@ export function CreateProduct() {
     const [productName, setProductName] = useState('')
     const [category, setCategory] = useState('')
     const [Pstatus, setPstatus] = useState('')
+    const [description, setDescription] = useState('')
 
     return (
         <main className="min-h-full text-black bg-[#eae7eb] font-jakarta overflow-x-hidden p-2 sm:p-5 flex justify-center">
@@ -71,6 +72,19 @@ export function CreateProduct() {
                                 </select>
                                 <p className="text-xs sm:text-sm text-gray-500">*Select whether the product is in stock or out of stock.*</p>
                             </div>
+                        </div>
+
+                        <div className="">
+                            <label htmlFor="description" className="font-extrabold text-lg">Product Description.</label>
+                            <textarea
+                                name="description"
+                                id="description"
+                                placeholder="describe your product here."
+                                onChange={(e) => setDescription(e.target.value)}
+                                rows={4}
+                                value={description}
+                                className="mt-2 w-full min-w-0 bg-[#f6f2f7] border border-gray-100 rounded-lg p-3 resize-y"
+                            />
                         </div>
                     </div>
                 </div>

@@ -142,18 +142,18 @@ export function CreateShop () {
                         </div>
                     </div>
                     <div className="mt-5">
-                            <label htmlFor="detail">Additional Address Detail</label>
-                            <textarea
-                                name="detail"
-                                id="detail"
-                                placeholder="describe where your shop is located (optional)..."
-                                onChange={(e) => setDetail(e.target.value)}
-                                rows={4}
-                                value={detail}
-                                className="mt-2 w-full min-w-0 bg-[#f6f2f7] border border-gray-100 rounded-lg p-3 resize-y"
-                            />
-                            <p className="text-xs sm:text-sm text-gray-500">*Additional address details like landmarks and location description.*</p>
-                        </div>
+                        <label htmlFor="detail">Additional Address Detail</label>
+                        <textarea
+                            name="detail"
+                            id="detail"
+                            placeholder="describe where your shop is located (optional)..."
+                            onChange={(e) => setDetail(e.target.value)}
+                            rows={4}
+                            value={detail}
+                            className="mt-2 w-full min-w-0 bg-[#f6f2f7] border border-gray-100 rounded-lg p-3 resize-y"
+                        />
+                        <p className="text-xs sm:text-sm text-gray-500">*Additional address details like landmarks and location description.*</p>
+                    </div>
                 </div>
 
                 {/* 4 */}
