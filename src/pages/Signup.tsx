@@ -32,6 +32,15 @@ export function Signup() {
                     />
                 </div>
 
+                <div className="flex flex-col gap-2 mt-5">
+                    <label htmlFor="email" className='text-sm'>Email</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        id="email"
+                        className='py-3 px-2 rounded-lg bg-white border border-gray-200 outline-none focus:ring-2 focus:ring-[#D95D28]/20 transition-all duration-200 focus:border-[#D95D28]'
+                    />
+                </div>
 
                 <div className="flex flex-col gap-2 mt-5">
                     <label htmlFor="password" className='text-sm'>Password</label>

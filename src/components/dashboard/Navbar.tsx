@@ -13,7 +13,7 @@ export function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
                     <p className="hidden md:block text-md truncate">Welcome back, Zawadi</p>
                 </div>
                 <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <NavLink to='/profile' className="rounded-full bg-[#D95D28] p-2 cursor-pointer">
+                    <NavLink to='/dashboard/settings' className="rounded-full bg-[#D95D28] p-2 cursor-pointer">
                         <User size={20} className="text-white"/>
                     </NavLink>
                     <span className="hidden sm:inline">|</span>

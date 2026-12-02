@@ -1,6 +1,7 @@
 import { CircleCheck, Eye, Brush, Phone, MessageSquareText, PhoneCall, Mail, MapPin, Store, Map, Clock, Briefcase, Calendar } from "lucide-react"
 import { CopyField } from "../../components/dashboard/CopyField"
 import { useState } from "react"
+import { ProductImageUpload } from "../../components/ImageUploader"
 
 export function MyShop() {
     const [ShopName, setShopName] = useState('')
@@ -15,6 +16,7 @@ export function MyShop() {
     const [address, setAddress] = useState('')
     const [workingDays, setWorkingDays] = useState('')
     const [workingHours, setWorkingHours] = useState('')
+    const [image, setImage] = useState<File | null>(null);
 
     return (
         <main className="p-4 sm:p-5 font-jakarta">
@@ -52,10 +54,7 @@ export function MyShop() {
                         </div>
                         <div className=" mt-3">
                             <h3 className="font-extrabold">Shop Profile Image</h3>
-                            <div className="w-full bg-[#dcd9dd] rounded-lg h-40 sm:h-48 mt-2">
-                                {/* shop image goes here */}
-                            </div>
-                            <a href="" className="inline-block mt-2 bg-[#D95D28] text-white rounded-lg px-3 py-2 hover:bg-[#BD4D20] transition-colors">Change Image</a>
+                            <ProductImageUpload image={image} setImage={setImage} name="shop"/>
                         </div>
                         {/* shop details */}
                         <div className="mt-5 flex flex-col gap-4">

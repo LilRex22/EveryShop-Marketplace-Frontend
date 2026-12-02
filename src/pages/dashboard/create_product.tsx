@@ -35,7 +35,7 @@ export function CreateProduct() {
                     <div className="flex flex-col gap-10 w-full min-w-0">
                         {/* product image */}
                         <div className="w-full min-w-0">
-                            {<ProductImageUpload image={image} setImage={setImage}/>}
+                            {<ProductImageUpload image={image} setImage={setImage} name='product'/>}
                         </div>
 
 
