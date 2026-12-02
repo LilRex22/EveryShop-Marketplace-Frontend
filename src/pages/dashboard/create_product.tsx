@@ -148,6 +148,7 @@ export function CreateProduct() {
                                 <p className="text-xs sm:text-sm text-gray-500">*Specify the product price per unit if selling as a wholesaler.*</p>
                             </div>
                         </div>
+                    <button type="submit" className="p-3 rounded-lg bg-[#D95D28] text-white w-full hover:bg-[#BD4D20] transition-colors">Publish Product</button>
                     </div>
                 </div>
             </form>

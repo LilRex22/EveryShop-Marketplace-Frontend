@@ -1,28 +1,35 @@
-
-import { useRef, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import { ImagePlus, X } from "lucide-react";
 
-export function ProductImageUpload() {
+type ProductImageUploadProps = {
+    image: File | null;
+    setImage: (file: File | null) => void;
+};
+
+export function ProductImageUpload({ image, setImage }: ProductImageUploadProps) {
     const fileInputRef = useRef<HTMLInputElement>(null);
-    const [image, setImage] = useState<File | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (!image) {
+            setPreview(null);
+            return;
+        }
+
+        const imageUrl = URL.createObjectURL(image);
+        setPreview(imageUrl);
+
+        return () => URL.revokeObjectURL(imageUrl);
+    }, [image]);
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
 
         if (file && file.type.startsWith("image/")) {
             setImage(file);
-            setPreview(URL.createObjectURL(file));
         }
 
         e.target.value = "";
-    };
-
-    const removeImage = () => {
-        if (preview) URL.revokeObjectURL(preview);
-
-        setImage(null);
-        setPreview(null);
     };
 
     return (
@@ -36,7 +43,7 @@ export function ProductImageUpload() {
             />
 
             {preview ? (
-                <div className="relative w-full max-w-60 h-48 rounded-lg overflow-hidden border">
+                <div className="relative w-full h-48 rounded-lg overflow-hidden border">
                     <img
                         src={preview}
                         alt="Product preview"
@@ -45,7 +52,7 @@ export function ProductImageUpload() {
 
                     <button
                         type="button"
-                        onClick={removeImage}
+                        onClick={() => setImage(null)}
                         className="absolute top-2 right-2 bg-white rounded-full p-1 shadow"
                     >
                         <X size={18} />
@@ -55,7 +62,7 @@ export function ProductImageUpload() {
                 <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full max-w-60 h-48 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-[#D95D28] transition"
+                    className="w-full h-48 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-[#D95D28] transition"
                 >
                     <ImagePlus size={32} className="text-gray-400" />
                     <span className="text-sm text-gray-500">
