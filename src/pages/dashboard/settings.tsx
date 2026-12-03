@@ -1,4 +1,4 @@
-import { CircleCheck, CircleUserIcon, Trash2 } from "lucide-react"
+import { CircleCheck, CircleUserIcon, ShieldKeyholeIcon, ShieldLock, Trash2 } from "lucide-react"
 
 export function Settings() {
     return (
@@ -29,7 +29,7 @@ export function Settings() {
                             <div className="mb-5 flex items-center gap-1">
                                 <span className="inline-flex items-center justify-center p-2 rounded-lg bg-[#ffb59a]"><CircleUserIcon size={20} className="inline-block"/></span>
                                 <div className="">
-                                    <h2 className="text-xl sm:text-2xl font-extrabold flex items-center">Account Owner</h2>
+                                    <h2 className="text-xl sm:text-2xl font-extrabold flex items-center">Account Details</h2>
                                     <p className="text-gray-500 -mt-2">Primary merchant credentials.</p>
                                 </div>
                             </div>
@@ -44,15 +44,45 @@ export function Settings() {
                                 </div>
                             </div>
 
-                            <div className="">
+                            <div className="flex flex-col gap-4">
                                 <div className="flex flex-col">
-                                    <label htmlFor="fullname" className="font-extrabold text-md">Account Fullname</label>
+                                    <label htmlFor="fullname" className="font-extrabold text-md">Fullname</label>
                                     <input type="text" className="p-4 bg-[#e4e1e6] rounded-lg"/>
+                                </div>
+                            
+                                <div className="flex flex-col">
+                                    <label htmlFor="email" className="font-extrabold text-md">Email</label>
+                                    <input type="email" className="p-4 bg-[#e4e1e6] rounded-lg"/>
                                 </div>
                             </div>
                         </div>
                         
-                        <div className=""></div>
+                        <div className="">
+                            
+                        </div>
+                    </div>
+                </div>
+            
+                <div className="rounded-lg shadow-md border border-gray-100 p-4 flex flex-col gap-4 w-fit mt-10">
+                    <div className="mb-5 flex items-center gap-1">
+                        <span className="inline-flex items-center justify-center p-2 rounded-lg bg-[#95f8a7]"><ShieldLock size={20} className="inline-block"/></span>
+                        <div className="">
+                            <h2 className="text-xl sm:text-2xl font-extrabold flex items-center">Security & Authentication</h2>
+                            <p className="text-gray-500 -mt-2">Protect your merchant storefront and account.</p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 bg-[#e4e1e6] p-4 rounded-lg">
+                        <div className="bg-[#f7fff3] p-2 rounded-lg text-center text-gray-600 text-lg font-extrabold">
+                            <ShieldKeyholeIcon size={18}/>
+                        </div>
+                        <div className="">
+                            <h2 className="font-extrabold">Account Password <span className="p-1 ms-3 text-[#005322] text-sm rounded-2xl bg-[#95f8a7]">strong</span></h2>
+                            <p className="text-sm text-gray-600">Updated 2days ago.</p>
+                        </div>
+                        <div className="">
+                            <a href="" className="text-sm p-2 rounded-lg bg-[#D95D28] text-white w-full hover:bg-[#BD4D20] transition-colors">Change Password</a>
+                        </div>
                     </div>
                 </div>
             </form>
