@@ -4,9 +4,10 @@ import { ImagePlus, X } from "lucide-react";
 type ProductImageUploadProps = {
     image: File | null;
     setImage: (file: File | null) => void;
+    name: string;
 };
 
-export function ProductImageUpload({ image, setImage }: ProductImageUploadProps) {
+export function ProductImageUpload({ image, setImage, name }: ProductImageUploadProps) {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState<string | null>(null);
 
@@ -66,7 +67,7 @@ export function ProductImageUpload({ image, setImage }: ProductImageUploadProps)
                 >
                     <ImagePlus size={32} className="text-gray-400" />
                     <span className="text-sm text-gray-500">
-                        Upload product image
+                        {`Upload ${name} image`}
                     </span>
                     <span className="text-xs text-gray-400">
                         PNG, JPG or WEBP
