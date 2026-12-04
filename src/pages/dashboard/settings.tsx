@@ -1,6 +1,13 @@
-import { CircleCheck, CircleUserIcon, ShieldKeyholeIcon, ShieldLock, Trash2 } from "lucide-react"
+import { Bell, CircleCheck, CircleUserIcon, ShieldKeyholeIcon, ShieldLock, Trash2, TriangleAlert } from "lucide-react"
+import { ToggleSwitch } from "../../components/ToggleSwitch"
+import { useState } from "react";
 
 export function Settings() {
+    const [enabled1, setEnabled1] = useState(true);
+    const [enabled2, setEnabled2] = useState(false);
+    const [enabled3, setEnabled3] = useState(false);
+
+
     return (
         <main className="font-jakarta p-4 sm:p-5">
             <form action="">
@@ -24,13 +31,13 @@ export function Settings() {
                 </div>
 
                 <div className="flex flex-col gap-5 mt-10">
-                    <div className="grid grid-cols-2">
-                        <div className="rounded-lg shadow-md border border-gray-100 p-4 flex flex-col gap-4">
+                    <div className="grid grid-cols-2 gap-3">
+                        <div className="rounded-lg h-fit shadow-md border border-gray-100 p-4 flex flex-col gap-4">
                             <div className="mb-5 flex items-center gap-1">
                                 <span className="inline-flex items-center justify-center p-2 rounded-lg bg-[#ffb59a]"><CircleUserIcon size={20} className="inline-block"/></span>
                                 <div className="">
                                     <h2 className="text-xl sm:text-2xl font-extrabold flex items-center">Account Details</h2>
-                                    <p className="text-gray-500 -mt-2">Primary merchant credentials.</p>
+                                    <p className="text-gray-500 -mt-1 text-sm">Primary merchant credentials.</p>
                                 </div>
                             </div>
 
@@ -46,42 +53,116 @@ export function Settings() {
 
                             <div className="flex flex-col gap-4">
                                 <div className="flex flex-col">
-                                    <label htmlFor="fullname" className="font-extrabold text-md">Fullname</label>
+                                    <label htmlFor="fullname" className="font-extrabold text-md text-gray-500">Fullname</label>
                                     <input type="text" className="p-4 bg-[#e4e1e6] rounded-lg"/>
                                 </div>
                             
                                 <div className="flex flex-col">
-                                    <label htmlFor="email" className="font-extrabold text-md">Email</label>
+                                    <label htmlFor="phone" className="font-extrabold text-md text-gray-500">Phone Number</label>
+                                    <input type="number" className="p-4 bg-[#e4e1e6] rounded-lg"/>
+                                </div>
+
+                                <div className="flex flex-col">
+                                    <label htmlFor="email" className="font-extrabold text-md text-gray-500">Email</label>
                                     <input type="email" className="p-4 bg-[#e4e1e6] rounded-lg"/>
                                 </div>
                             </div>
                         </div>
                         
-                        <div className="">
-                            
-                        </div>
-                    </div>
-                </div>
-            
-                <div className="rounded-lg shadow-md border border-gray-100 p-4 flex flex-col gap-4 w-fit mt-10">
-                    <div className="mb-5 flex items-center gap-1">
-                        <span className="inline-flex items-center justify-center p-2 rounded-lg bg-[#95f8a7]"><ShieldLock size={20} className="inline-block"/></span>
-                        <div className="">
-                            <h2 className="text-xl sm:text-2xl font-extrabold flex items-center">Security & Authentication</h2>
-                            <p className="text-gray-500 -mt-2">Protect your merchant storefront and account.</p>
-                        </div>
-                    </div>
+                        <div className="flex flex-col gap-4">
+                            <div className="rounded-lg shadow-md border border-gray-100 p-4 flex flex-col gap-4 w-fit">
+                                <div className="mb-5 flex items-center gap-1">
+                                    <span className="inline-flex items-center justify-center p-2 rounded-lg bg-[#e4e1e6]"><ShieldLock size={20} className="inline-block"/></span>
+                                    <div className="">
+                                        <h2 className="text-xl sm:text-2xl font-extrabold flex items-center">Security & Authentication</h2>
+                                        <p className="text-gray-500 -mt-1 text-sm">Protect your merchant storefront and account.</p>
+                                    </div>
+                                </div>
 
-                    <div className="flex items-center gap-2 bg-[#e4e1e6] p-4 rounded-lg">
-                        <div className="bg-[#f7fff3] p-2 rounded-lg text-center text-gray-600 text-lg font-extrabold">
-                            <ShieldKeyholeIcon size={18}/>
-                        </div>
-                        <div className="">
-                            <h2 className="font-extrabold">Account Password <span className="p-1 ms-3 text-[#005322] text-sm rounded-2xl bg-[#95f8a7]">strong</span></h2>
-                            <p className="text-sm text-gray-600">Updated 2days ago.</p>
-                        </div>
-                        <div className="">
-                            <a href="" className="text-sm p-2 rounded-lg bg-[#D95D28] text-white w-full hover:bg-[#BD4D20] transition-colors">Change Password</a>
+                                <div className="flex items-center gap-2 bg-[#e4e1e6] p-4 rounded-lg">
+                                    <div className="bg-[#f7fff3] p-2 rounded-lg text-center text-gray-600 text-lg font-extrabold">
+                                        <ShieldKeyholeIcon size={18}/>
+                                    </div>
+                                    <div className="">
+                                        <h2 className="font-extrabold">Account Password <span className="p-1 ms-3 text-[#005322] text-sm rounded-2xl bg-[#95f8a7]">strong</span></h2>
+                                        <p className="text-sm text-gray-600">Updated 2days ago.</p>
+                                    </div>
+                                    <div className="">
+                                        <a href="" className="text-sm p-2 rounded-lg bg-[#D95D28] text-white w-full hover:bg-[#BD4D20] transition-colors">Change Password</a>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center gap-2 bg-[#e4e1e6] p-4 rounded-lg">
+                                    <div className="bg-[#f7fff3] p-2 rounded-lg text-center text-gray-600 text-lg font-extrabold">
+                                        <ShieldKeyholeIcon size={18}/>
+                                    </div>
+                                    <div className="">
+                                        <h2 className="font-extrabold">Delete Account <span className="p-1"><TriangleAlert size={18} className="inline-block fill-amber-400"/></span></h2>
+                                        <p className="text-sm text-red-600">Deactivate and delete your account. </p>
+                                    </div>
+                                    <div className="">
+                                        <a href="" className="text-sm p-2 rounded-lg bg-[#ba1a1a] text-white w-full hover:bg-[#f34e4eb6] transition-colors">Delete Account</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div className="rounded-lg shadow-md border border-gray-100 p-4 flex flex-col gap-4 w-fit">
+                                <div className="mb-5 flex items-center gap-1">
+                                    <span className="inline-flex items-center justify-center p-2 rounded-lg bg-[#95f8a7]"><Bell size={20} className="inline-block"/></span>
+                                    <div className="">
+                                        <h2 className="text-xl sm:text-2xl font-extrabold flex items-center">Notification Channels</h2>
+                                        <p className="text-gray-500 -mt-1 text-sm">Choose how you recieve important updates from EveryShop.</p>
+                                    </div>
+                                </div>
+
+                                {/* whatsapp notification */}
+                                <div className="">
+                                    <div className="flex justify-between items-center">
+                                        <div className="">
+                                            <h2 className="font-extrabold">WhatsApp Notification</h2>
+                                            <p className="text-sm text-gray-600">Recieve important updates through whatsapp</p>
+                                        </div>
+                                        <ToggleSwitch enabled={enabled1} setEnabled={setEnabled1}/>
+                                    </div>
+                                    {enabled1 ? 
+                                            <p className="text-sm px-2 py-1 mt-1 rounded-lg w-fit bg-[#66ff8e] text-black">On</p>
+                                        :
+                                        <p className="text-sm px-2 py-1 mt-1 w-fit rounded-lg bg-[#e4e1e6] text-gray-500">Off</p>    
+                                    }
+                                </div>
+
+                                {/* sms notification */}
+                                <div className="">
+                                    <div className="flex justify-between items-center">
+                                        <div className="">
+                                            <h2 className="font-extrabold">SMS Notification</h2>
+                                            <p className="text-sm text-gray-600">Recieve important updates through SMS</p>
+                                        </div>
+                                        <ToggleSwitch enabled={enabled2} setEnabled={setEnabled2}/>
+                                    </div>
+                                    {enabled2 ? 
+                                            <p className="text-sm px-2 py-1 mt-1 rounded-lg w-fit bg-[#66ff8e] text-black">On</p>
+                                        :
+                                        <p className="text-sm px-2 py-1 mt-1 w-fit rounded-lg bg-[#e4e1e6] text-gray-500">Off</p>    
+                                    }
+                                </div>
+
+                                {/* weekly shop insights */}
+                                <div className="">
+                                    <div className="flex justify-between items-center">
+                                        <div className="">
+                                            <h2 className="font-extrabold">Weekly Shop Insights</h2>
+                                            <p className="text-sm text-gray-600">Recieve insights on how your shop performed weekly.</p>
+                                        </div>
+                                        <ToggleSwitch enabled={enabled3} setEnabled={setEnabled3}/>
+                                    </div>
+                                    {enabled3 ? 
+                                            <p className="text-sm px-2 py-1 mt-1 rounded-lg w-fit bg-[#66ff8e] text-black">On</p>
+                                        :
+                                        <p className="text-sm px-2 py-1 mt-1 w-fit rounded-lg bg-[#e4e1e6] text-gray-500">Off</p>    
+                                    }
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
