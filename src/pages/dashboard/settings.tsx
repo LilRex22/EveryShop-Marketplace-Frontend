@@ -98,7 +98,7 @@ export function Settings() {
                                     </div>
                                     <div className="min-w-0 sm:flex-1">
                                         <h2 className="font-extrabold">Delete Account <span className="p-1"><TriangleAlert size={18} className="inline-block fill-amber-400"/></span></h2>
-                                        <p className="text-sm text-red-600">Deactivate and delete your account. </p>
+                                        <p className="text-sm text-gray-500">Deactivate and delete your account. </p>
                                     </div>
                                     <div className="w-full sm:w-auto shrink-0">
                                         <a href="" className="block sm:inline-block text-center text-sm p-2 rounded-lg bg-[#ba1a1a] text-white w-full sm:w-auto hover:bg-[#f34e4eb6] transition-colors whitespace-nowrap">Delete Account</a>

@@ -72,7 +72,7 @@ export function Home() {
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mt-8 md:mt-12">
                         {category.map((item) => (
-                            <div key={item.name} className="flex flex-col items-center justify-evenly bg-white h-50 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                            <div key={item.name} className="flex flex-col items-center justify-evenly bg-white h-50 p-4 rounded-lg shadow-sm hover:border border-[#bd4e20] transition-colors cursor-pointer">
                                 <div className={`w-16 h-16 ${item.bgColor} rounded-lg flex items-center justify-center`}>
                                     {item.icon}
                                 </div>
