@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logo from '../assets/everyshop-logo-lockup.svg';
 import {
     MapPin,
     Clock,
@@ -128,6 +129,8 @@ export function Storefront() {
             <section className="w-full">
                 <div className="relative h-56 sm:h-72 lg:h-80 bg-[#eae7eb]">
                     <div className="absolute inset-0 bg-linear-to-r from-[#1b1b1e]/70 to-transparent" />
+
+                    <a href="/" className="absolute left-4 top-4 bg-white rounded-lg shadow-sm"><img src={logo} alt="logo" className='h-8 sm:h-10 w-auto'/></a>
 
                     <div className="absolute bottom-6 left-4 sm:left-8 lg:left-12">
                         <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-white/80">
