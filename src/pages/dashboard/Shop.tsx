@@ -2,6 +2,7 @@ import { CircleCheck, Eye, Brush, Phone, MessageSquareText, PhoneCall, Mail, Map
 import { CopyField } from "../../components/dashboard/CopyField"
 import { useState } from "react"
 import { ProductImageUpload } from "../../components/ImageUploader"
+import { NavLink } from "react-router-dom"
 
 export function MyShop() {
     const [ShopName, setShopName] = useState('')
@@ -28,10 +29,10 @@ export function MyShop() {
                     </div>
 
                     <div className="flex flex-col gap-2 sm:flex-row">
-                            <a href="" className="shadow-md rounded-lg bg-[#f3f0f4] px-3 py-3 font-medium text-black hover:bg-[#dcd9dd] transition-colors w-full sm:w-auto text-center whitespace-nowrap">
+                            <NavLink to='/storefront' className="shadow-md rounded-lg bg-[#f3f0f4] px-3 py-3 font-medium text-black hover:bg-[#dcd9dd] transition-colors w-full sm:w-auto text-center whitespace-nowrap">
                                 <Eye className="inline-block mr-2" />
                                 View Public Profile
-                            </a>
+                            </NavLink>
 
                         <button type="submit" className="shadow-md rounded-lg bg-[#D95D28] px-3 py-3 font-medium text-white hover:bg-[#BD4D20] transition-colors w-full sm:w-auto text-center whitespace-nowrap">
                             <CircleCheck className="inline-block mr-2" />   

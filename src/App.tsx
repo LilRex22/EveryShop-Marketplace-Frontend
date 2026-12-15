@@ -14,6 +14,7 @@ import { CreateProduct } from "./pages/dashboard/create_product"
 import { Settings } from "./pages/dashboard/settings"
 import { Support } from "./pages/dashboard/Support"
 import { Analytics } from "./pages/dashboard/Analytics"
+import { Storefront } from "./pages/Storefront"
 
 function App() {
   return (
@@ -26,8 +27,11 @@ function App() {
             <Route path="explore-shops" element={<Shops />} />
             <Route path="create-shop" element={<CreateShop />} />
           </Route>
+
+          {/* independent routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="storefront" element={<Storefront />} />
 
           {/* dashboard routing */}
           <Route path="dashboard" element={<DashboardLayout />}>
@@ -38,8 +42,6 @@ function App() {
             <Route path="settings" element={<Settings />} />
             <Route path="support" element={<Support />} />
             <Route path="analytics" element={<Analytics />} />
-            {/* <Route path="enquiries" element={<Enquiries />} />
-             */}
           </Route>
         </Routes>
       </BrowserRouter>
