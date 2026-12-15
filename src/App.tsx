@@ -13,6 +13,7 @@ import { CreateShop } from "./pages/create_shop"
 import { CreateProduct } from "./pages/dashboard/create_product"
 import { Settings } from "./pages/dashboard/settings"
 import { Support } from "./pages/dashboard/Support"
+import { Analytics } from "./pages/dashboard/Analytics"
 
 function App() {
   return (
@@ -36,8 +37,8 @@ function App() {
             <Route path="shop" element={<MyShop />} />
             <Route path="settings" element={<Settings />} />
             <Route path="support" element={<Support />} />
-            {/* <Route path="enquiries" element={<Enquiries />} />
             <Route path="analytics" element={<Analytics />} />
+            {/* <Route path="enquiries" element={<Enquiries />} />
              */}
           </Route>
         </Routes>
