@@ -87,6 +87,9 @@ function getWhatsAppLink(message: string) {
     return `https://wa.me/${shop.phone}?text=${encodeURIComponent(message)}`;
 }
 
+
+// NOTE: this page should be unique for every user's shop using their uuid as url: www.EveryShop.com/storefront/adfbi-3-40nlcadf
+
 export function Storefront() {
     // This state keeps track of the selected product category.
     const [selectedCategory, setSelectedCategory] = useState("All");
