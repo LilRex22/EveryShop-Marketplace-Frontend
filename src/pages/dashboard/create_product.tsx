@@ -11,6 +11,16 @@ export function CreateProduct() {
     const [wholesalePrice, setwholesalePrice] = useState('')
     const [pricingType, setpricingType] = useState('')
     const [image, setImage] = useState<File | null>(null);
+    const pricingOptions = [
+        {value: 'retail', label: 'Retail'},
+        {value: 'wholesale', label: 'Wholesale'},
+        {value: 'both', label: 'Retail and Wholesale'},
+    ]
+    const statusOptions = [
+        {value: 'in stock', lable: 'In Stock'},
+        {value: 'out of stock', label: 'Out of Stock'}
+    ]
+
 
     return (
         <main className="min-h-full text-black bg-[#eae7eb] font-jakarta overflow-x-hidden p-2 sm:p-5 flex justify-center">
@@ -79,8 +89,11 @@ export function CreateProduct() {
                                     value={Pstatus}
                                     onChange={e => setPstatus(e.target.value)}
                                 >
-                                    <option value="in-stock">In Stock</option>
-                                    <option value="out-of-stock">Out of Stock</option>
+                                    {statusOptions.map((option)=>{
+                                        return (
+                                            <option key={option.value} value={option.value}>{option.label}</option>
+                                        )
+                                    })}
                                 </select>
                                 <p className="text-xs sm:text-sm text-gray-500">*Select whether the product is in stock or out of stock.*</p>
                             </div>
@@ -115,9 +128,11 @@ export function CreateProduct() {
                                 value={pricingType}
                                 onChange={e => setpricingType(e.target.value)}
                             >
-                                <option value="retail">Retail Only</option>
-                                <option value="wholesale">Wholesale Only</option>
-                                <option value="w&s">Wholesale & Retail</option>
+                                {pricingOptions.map((option)=>{
+                                    return(
+                                        <option key={option.value} value={option.value}>{option.label}</option>
+                                    )
+                                })}
                             </select>
                         </div>
 

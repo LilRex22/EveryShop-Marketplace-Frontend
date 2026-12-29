@@ -4,8 +4,8 @@ import logo from '../assets/everyshop-logo-lockup.svg';
 
 export function Signup() {
     return (
-        <div className="font-jakarta bg-[#fbf8fc] flex min-h-screen">
-            <form className="px-6 py-8 sm:px-12 lg:px-20 lg:py-10 w-full max-w-xl mx-auto lg:max-w-none lg:mx-0 lg:w-1/2">
+        <div className="font-jakarta bg-[#fbf8fc] flex h-screen overflow-hidden">
+            <form className="px-6 py-8 sm:px-12 lg:px-20 lg:py-10 w-full max-w-xl mx-auto lg:max-w-none lg:mx-0 lg:w-1/2 overflow-y-auto">
                 <a href="/">
                     <img src={logo} alt="logo" className='w-48 sm:w-70'/>
                 </a>
@@ -13,11 +13,31 @@ export function Signup() {
                 <p className='text-gray-500 text-md w-full sm:w-100 mt-3'>Join in under a minute. Buy and Sell directly.</p>
 
                 <div className="flex flex-col gap-2 mt-5">
-                    <label htmlFor="fullname" className='text-sm'>Fullname</label>
+                    <label htmlFor="fullname" className='text-sm'>Username</label>
                     <input 
                         type="text" 
-                        name="fullname" 
-                        id="fullname"
+                        name="username" 
+                        id="username"
+                        className='py-3 px-2 rounded-lg bg-white border border-gray-200 outline-none focus:ring-2 focus:ring-[#D95D28]/20 transition-all duration-200 focus:border-[#D95D28]'
+                    />
+                </div>
+
+                <div className="flex flex-col gap-2 mt-5">
+                    <label htmlFor="fullname" className='text-sm'>Firstname</label>
+                    <input 
+                        type="text" 
+                        name="firstname" 
+                        id="firstname"
+                        className='py-3 px-2 rounded-lg bg-white border border-gray-200 outline-none focus:ring-2 focus:ring-[#D95D28]/20 transition-all duration-200 focus:border-[#D95D28]'
+                    />
+                </div>
+
+                <div className="flex flex-col gap-2 mt-5">
+                    <label htmlFor="fullname" className='text-sm'>Lastname</label>
+                    <input 
+                        type="text" 
+                        name="lastname" 
+                        id="lastname"
                         className='py-3 px-2 rounded-lg bg-white border border-gray-200 outline-none focus:ring-2 focus:ring-[#D95D28]/20 transition-all duration-200 focus:border-[#D95D28]'
                     />
                 </div>
@@ -25,7 +45,7 @@ export function Signup() {
                 <div className="flex flex-col gap-2 mt-5">
                     <label htmlFor="phone" className='text-sm'>Phone number</label>
                     <input 
-                        type="number" 
+                        type="text" 
                         name="phone" 
                         id="phone"
                         className='py-3 px-2 rounded-lg bg-white border border-gray-200 outline-none focus:ring-2 focus:ring-[#D95D28]/20 transition-all duration-200 focus:border-[#D95D28]'
@@ -55,6 +75,7 @@ export function Signup() {
                 <button type="submit" className='rounded-lg bg-[#D95D28] hover:bg-[#a73a01] transition-all duration-200 text-white p-3 w-full mt-4'>Create account</button>
                 <p className='mt-2 text-sm'>Already have an account? <a href="login" className='text-[#D95D28] ms-2'>Log in</a></p>
             </form>
+            
             <div className="login_img hidden lg:block w-1/2 bg-cover bg-center p-10">
                 <div className="rounded-2xl bg-black/10 w-fit px-3 py-1 text-white">For Sellers and Shop owners.</div>
                 <div className="mt-15">
