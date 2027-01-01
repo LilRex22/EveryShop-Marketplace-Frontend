@@ -1,5 +1,7 @@
 import { BadgeCheck, CircleAlert, Handshake, MessageSquareText, Percent } from "lucide-react";
 import { useState } from "react";
+import { ProductImageUpload } from "../components/ImageUploader";
+
 
 
 export function CreateShop () {
@@ -13,6 +15,7 @@ export function CreateShop () {
     const [callLine, setCallLine] = useState('')
     const [hours, setHours] = useState('')
     const [days, setDays] = useState('')
+    const [image, setImage] = useState<File | null>(null);
 
     return (
         <main className="min-h-full text-black bg-[#eae7eb] font-jakarta overflow-x-hidden p-2 sm:p-5 flex justify-center">
@@ -100,10 +103,9 @@ export function CreateShop () {
 
                     <div className="">
                         <h3 className="font-extrabold">Shop Profile Image</h3>
-                        <div className="w-full bg-[#fbf8fc] rounded-lg h-40 sm:h-54 mt-2">
-                            {/* shop image goes here */}
+                        <div className="w-full bg-[#fbf8fc] rounded-lg h-fit mt-2">
+                            <ProductImageUpload image={image} setImage={setImage} name="shop"/>
                         </div>
-                        <a href="" className="inline-block mt-2 bg-[#D95D28] text-white rounded-lg px-3 py-2 hover:bg-[#BD4D20] transition-colors">Change Image</a>
                     </div>
                 </div>
 
@@ -170,7 +172,7 @@ export function CreateShop () {
                         <div className="w-full sm:w-1/2 min-w-0">
                             <label htmlFor="whatsapp" className="font-bold">Whatsapp Inquiries Number <span className="text-[#D95D28]">*</span></label>
                             <input 
-                                type="number"
+                                type="text"
                                 id="whatsapp"
                                 className="w-full min-w-0 p-3 rounded-lg outline-none bg-[#f6f2f7] mt-1"
                                 placeholder="081......."
@@ -183,7 +185,7 @@ export function CreateShop () {
                         <div className="w-full sm:w-1/2 min-w-0">
                             <label htmlFor="callLine" className="font-bold">Telephone for Direct Voice Calls <span className="text-[#D95D28]">*</span></label>
                             <input 
-                                type="number"
+                                type="text"
                                 id="callLine"
                                 className="w-full min-w-0 p-3 rounded-lg outline-none bg-[#f6f2f7] mt-1"
                                 placeholder="081........"
